@@ -25,6 +25,10 @@
 ・CSS：Tailwind
 
 ##　画面イメージ
+トップ画面![トップ画面](app/assets/images/henteko_top.png)
+設問画面![設問画面](app/assets/images/henteko_question.png)
+結果画面![結果画面](app/assets/images/henteko_result.png)
+キャラ一覧![キャラ一覧](app/assets/images/henteko_characters.png)
 
 ##　ER図
 
