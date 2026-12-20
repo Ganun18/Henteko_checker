@@ -31,5 +31,6 @@
 キャラ一覧![キャラ一覧](app/assets/images/henteko_characters.png)
 
 ##　ER図
+
 ![ER図](docs/er.png)
 

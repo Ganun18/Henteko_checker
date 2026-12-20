@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+    --color-cream:  #FFF0D1; /* ページ背景 */
+    --color-paper:  #FFF8EC; /* 白っぽいタイル */
+    --color-ink:    #2B1D16; /* 文字・枠線（黒ではなく濃い茶色）*/
+    --color-brick:  #A32A22; /* 赤（見出し・ボタン・10番）*/
+    --color-mustard:#FFD35A; /* 黄色（バッジ・タイル・下帯）*/
+    --color-salmon: #FFC8B4; /* カード上部 */
+    --color-muted:  #6B5548; /* 説明文 */
+    --color-header: #FFFCF2; /* header・footerの背景 */
+
+    --font-sans: "Noto Sans JP", sans-serif;
+          
+    --shadow-hard:    8px 8px 0 0 #2B1D16; /* ぼかしなしの「ずらし影」がこのデザインの肝 */
+    --shadow-hard-sm: 0 4px 0 0 #2B1D16;
+}
+
+@layer base {
+    body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+@layer components {
+
+  .site-header {
+    @apply border-b border-ink/30 bg-header;
+  }
+
+  .site-main {
+    flex: 1;
+  }
+
+  .site-footer {
+    @apply border-t border-brick/40 bg-header;
+  }
+  
+  .tile {
+    @apply grid h-16 w-16 place-items-center rounded-xl border border-ink text-2xl font-black;
+  }
+}
