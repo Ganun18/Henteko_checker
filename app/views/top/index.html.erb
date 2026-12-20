@@ -1,0 +1,62 @@
+<main class="mx-auto grid max-w-6xl items-center gap-12 px-8 py-8 md:grid-cols-2 md:gap-16">
+
+<!-- ===== 左：テキストエリア ===== -->
+<section>
+    <!-- バッジ + キャッチ -->
+    <div class="flex items-center gap-3">
+        <span class="rounded border border-ink bg-mustard px-2 py-0.5 text-xs font-bold">全10問</span>
+        <span class="text-sm font-bold text-brick">あなたのクセをチェック</span>
+    </div>
+
+    <!-- 見出し：2行で色を変える -->
+    <h1 class="mt-8 text-6xl font-black leading-tight tracking-tight md:text-7xl lg:text-[88px]">
+        <span class="block">ヘンテコ度</span>
+        <span class="block text-brick">チェッカー</span>
+    </h1>
+
+    <p class="mt-8 leading-loose text-muted">
+      10問に答えて、あなたのヘンテコ度をチェック。<br>
+      自分では気づかないクセが見つかるかも。
+    </p>
+
+    <!-- ボタン：下だけに硬い影 -->
+    <a href="#"
+        class="mt-6 inline-flex w-72 items-center justify-between rounded-md bg-brick px-5 py-4 font-bold text-white shadow-hard-sm transition hover:translate-y-0.5 hover:shadow-none">
+        診断をはじめる
+     <span class="text-mustard">→</span>
+    </a>
+
+    <p class="mt-4 text-xs font-bold text-muted">全10問 / 約2分 / 登録不要</p>
+</section>
+
+<!-- ===== 右：カード ===== -->
+<section class="overflow-hidden rounded-xl border-2 border-ink shadow-hard">
+  <!-- 上段：サーモン -->
+  <div class="bg-salmon px-8 py-8 text-center">
+    <h2 class="text-4xl font-black">10問でチェック</h2>
+
+    <!-- 5列グリッド。黄色と白を交互に、最後だけ赤 -->
+    <ol class="mx-auto mt-8 grid w-fit grid-cols-5 gap-3">
+      <li class="tile bg-mustard">01</li>
+      <li class="tile bg-paper">02</li>
+      <li class="tile bg-mustard">03</li>
+      <li class="tile bg-paper">04</li>
+      <li class="tile bg-mustard">05</li>
+      <li class="tile bg-paper">06</li>
+      <li class="tile bg-mustard">07</li>
+      <li class="tile bg-paper">08</li>
+      <li class="tile bg-mustard">09</li>
+      <li class="tile bg-brick text-white">10</li>
+    </ol>
+
+    <p class="mt-6 font-bold">質問に答える → スコアがわかる</p>
+  </div>
+
+  <!-- 下段：黄色の帯 -->
+  <div class="flex items-end justify-between border-t-2 border-ink bg-mustard px-6 py-5">
+    <p class="text-3xl font-black">あなたのクセは何点？</p>
+    <p class="text-sm font-bold text-brick">100点満点</p>
+  </div>
+</section>
+
+</main>
