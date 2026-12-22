@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  token: 
+  total_score: 1
+  rank: one
+
+two:
+  token: 
+  total_score: 1
+  rank: two

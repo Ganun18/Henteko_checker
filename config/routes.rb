@@ -19,4 +19,7 @@ Rails.application.routes.draw do
       post :answer
     end
   end
+
+  # URLの:idの部分が:tokenという名前になる。コントローラーではparams[:token]で受け取る。
+  resources :results, only: [:show], param: :token
 end
