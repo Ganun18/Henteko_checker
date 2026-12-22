@@ -1,5 +1,5 @@
 class Rank < ApplicationRecord
-  has_many :results, dependent: :restrict_with_error
+  # has_many :results, dependent: :restrict_with_error
 
   validates :name, :character_name, :min_score, :max_score, presence: true
 
