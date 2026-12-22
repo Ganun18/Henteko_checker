@@ -1,0 +1,27 @@
+<!-- 使い方: render "questions/progress", current: 3, total: 10 -->
+<div class="rounded-xl border-2 border-ink bg-mustard p-7 shadow-hard">
+  <div class="flex items-center justify-between">
+    <p class="text-xs font-bold">診断の進み具合</p>
+    <span class="rounded border border-ink px-2 py-0.5 text-xs font-bold">回答中</span>
+  </div>
+
+  <p class="mt-6 text-sm font-bold">いま、ここ！</p>
+  <p class="mt-1 font-mono font-bold">
+    <span class="text-7xl"><%= format("%02d", current) %></span>
+    <span class="text-xl text-brick">/ <%= total %></span>
+  </p>
+
+  <!-- 済み＝塗り、いま＝枠だけ、まだ＝うすい黄色 -->
+  <div class="mt-6 flex gap-1.5">
+    <% (1..total).each do |n| %>
+      <% bar = if n < current
+                 "bg-ink"
+               elsif n == current
+                 "border border-ink"
+               else
+                 "bg-mustard-light"
+               end %>
+      <span class="h-2 flex-1 rounded-sm <%= bar %>"></span>
+    <% end %>
+  </div>
+</div>

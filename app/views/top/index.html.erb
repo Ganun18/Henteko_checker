@@ -20,11 +20,11 @@
     </p>
 
     <!-- ボタン：下だけに硬い影 -->
-    <a href="#"
-        class="mt-6 inline-flex w-72 items-center justify-between rounded-md bg-brick px-5 py-4 font-bold text-white shadow-hard-sm transition hover:translate-y-0.5 hover:shadow-none">
-        診断をはじめる
-     <span class="text-mustard">→</span>
-    </a>
+    <%= link_to question_path(@first_question),
+      class: "mt-6 inline-flex w-72 items-center justify-between rounded-md bg-brick px-5 py-4 font-bold text-white shadow-hard-sm transition hover:translate-y-0.5 hover:shadow-none" do %>
+      診断をはじめる
+      <span class="text-mustard">→</span>
+    <% end %>
 
     <p class="mt-4 text-xs font-bold text-muted">全10問 / 約2分 / 登録不要</p>
 </section>

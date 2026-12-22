@@ -20,7 +20,7 @@
 ・プライバシーポリシー
 
 ##　使用技術
-・フレームワーク：Ruby on Rails(7.2.2)
+・フレームワーク：Ruby on Rails(8.1.4)
 ・DB：PostgreSQL
 ・CSS：Tailwind
 
