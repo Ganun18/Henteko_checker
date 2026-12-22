@@ -2,10 +2,10 @@ class QuestionsController < ApplicationController
   before_action :set_question
 
   def show
-    @choices            = @question.choices
+    @choices            = @question.choices  # Question.find(params[:id]).choices
     @total              = Question.count
     @prev_question      = @question.previous
-    @selected_choice_id = answers[@question.id.to_s]
+    @selected_choice_id = answers[@question.id.to_s] # その質問に戻ってきたときだけnilでなくなる。
   end
 
   def answer
@@ -36,7 +36,7 @@ class QuestionsController < ApplicationController
 
   def finish
     # 飛ばした質問があれば、そこへ戻す
-    unanswered = Question.ordered.where.not(id: answers.keys).first
+    unanswered = Question.ordered.where.not(id: answers.keys).first # まだ答えていない質問の内、最初の1つを取出す answers.keysは回答済みのキーだけ並べる。
     return redirect_to question_path(unanswered) if unanswered
 
     result = Result.create_from_choice_ids!(answers.values)
