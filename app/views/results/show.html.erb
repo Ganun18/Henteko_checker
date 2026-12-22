@@ -1,0 +1,75 @@
+<% content_for :title, "#{@rank.character_name}｜ヘンテコ度チェッカー" %>
+<% content_for :step, "結果" %>
+
+<% share_text = "私のヘンテコ度は#{@result.total_score}%、「#{@rank.character_name}」でした！ #ヘンテコ度チェッカー" %>
+<% share_url  = "https://twitter.com/intent/tweet?" + { text: share_text, url: result_url(@result) }.to_query %>
+
+<main class="mx-auto grid w-full max-w-6xl items-center gap-12 px-8 py-12 md:grid-cols-[490px_1fr] md:gap-16">
+
+  <!-- ===== 左：結果カード ===== -->
+  <div class="overflow-hidden rounded-xl border-2 border-ink bg-paper shadow-hard">
+    <!-- 上：タイトル帯 -->
+    <div class="flex items-center justify-between border-b-2 border-ink bg-mustard px-6 py-4">
+      <p class="text-xl font-black">ヘンテコ度 診断結果</p>
+      <p class="font-mono text-sm font-bold text-brick">RANK <%= @rank.number %></p>
+    </div>
+
+    <!-- 中：キャラの絵 -->
+    <% if @rank.image.present? %>
+      <%= image_tag "ranks/#{@rank.image}", alt: @rank.character_name,
+        class: "block h-72 w-full object-cover" %>
+    <% else %>
+      <div class="grid h-72 place-items-center bg-cream">
+        <span class="text-6xl font-black text-brick">?</span>
+      </div>
+    <% end %>
+
+    <!-- 下：点数とハンコ -->
+    <div class="flex items-end justify-between border-t-2 border-ink px-6 pb-8 pt-4">
+      <div>
+        <p class="text-sm font-bold text-brick">あなたのヘンテコ度</p>
+        <p class="mt-2 font-mono font-bold">
+          <span class="text-7xl"><%= @result.total_score %></span>
+          <span class="ml-2 text-lg text-muted">%</span>
+        </p>
+      </div>
+      <p class="-rotate-6 rounded border-2 border-brick bg-salmon px-5 py-2 text-lg font-black text-brick">
+        ランク <%= @rank.number %>
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== 右：キャラ名と解説 ===== -->
+  <section>
+    <div class="flex items-center gap-2">
+      <span class="rounded border border-ink bg-mustard px-2 py-0.5 text-xs font-bold">ランク <%= @rank.number %></span>
+      <span class="text-sm font-bold text-brick">あなたに近いキャラ</span>
+    </div>
+
+    <h1 class="mt-4 text-4xl font-black leading-snug md:text-5xl"><%= @rank.character_name %></h1>
+    <p class="mt-4 text-muted">
+      このランクのヘンテコ度：<%= @rank.min_score %>〜<%= @rank.max_score %>%
+    </p>
+
+    <div class="mt-8 px-3.5">
+      <p class="text-xs font-bold text-brick">結果のひとこと</p>
+      <p class="mt-2 font-bold"><%= @rank.description %></p>
+    </div>
+
+    <!-- ボタン2つ -->
+    <div class="mt-8 flex flex-wrap gap-2.5">
+      <%= link_to share_url, target: "_blank", rel: "noopener",
+            class: "inline-flex w-44 items-center justify-between rounded-md bg-brick px-4 py-3.5 text-sm font-bold text-white shadow-hard-sm transition hover:translate-y-0.5 hover:shadow-none" do %>
+        この結果をシェア
+        <span class="text-mustard">↗</span>
+      <% end %>
+
+      <%= link_to root_path,
+            class: "inline-flex w-44 items-center justify-between rounded-md border border-brick/40 bg-paper px-4 py-3.5 text-sm font-bold text-brick transition hover:border-brick" do %>
+        もう一度診断
+        <span class="text-lg">↺</span>
+      <% end %>
+    </div>
+  </section>
+
+</main>

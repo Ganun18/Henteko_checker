@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_025817) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_125607) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -45,5 +45,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_025817) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "results", force: :cascade do |t|
+    t.string "token", null: false
+    t.integer "total_score", null: false
+    t.bigint "rank_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["rank_id"], name: "index_results_on_rank_id"
+    t.index ["token"], name: "index_results_on_token", unique: true
+  end
+
   add_foreign_key "choices", "questions"
+  add_foreign_key "results", "ranks"
 end
