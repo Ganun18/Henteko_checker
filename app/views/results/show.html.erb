@@ -4,10 +4,10 @@
 <% share_text = "私のヘンテコ度は#{@result.total_score}%、「#{@rank.character_name}」でした！ #ヘンテコ度チェッカー" %>
 <% share_url  = "https://twitter.com/intent/tweet?" + { text: share_text, url: result_url(@result) }.to_query %>
 
-<main class="mx-auto grid w-full max-w-6xl items-center gap-12 px-8 py-12 md:grid-cols-[490px_1fr] md:gap-16">
+<main class="mx-auto grid w-full max-w-6xl items-center gap-10 px-8 py-10 md:grid-cols-[320px_1fr] md:gap-14">
 
   <!-- ===== 左：結果カード ===== -->
-  <div class="overflow-hidden rounded-xl border-2 border-ink bg-paper shadow-hard">
+  <div class="mx-auto w-full max-w-[320px] overflow-hidden rounded-xl border-2 border-ink bg-paper shadow-hard">
     <!-- 上：タイトル帯 -->
     <div class="flex items-center justify-between border-b-2 border-ink bg-mustard px-6 py-4">
       <p class="text-xl font-black">ヘンテコ度 診断結果</p>
@@ -17,7 +17,7 @@
     <!-- 中：キャラの絵 -->
     <% if @rank.image.present? %>
       <%= image_tag "ranks/#{@rank.image}", alt: @rank.character_name,
-        class: "block h-72 w-full object-cover" %>
+        class: "block w-full" %>
     <% else %>
       <div class="grid h-72 place-items-center bg-cream">
         <span class="text-6xl font-black text-brick">?</span>
