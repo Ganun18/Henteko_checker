@@ -20,6 +20,7 @@ class QuestionsController < ApplicationController
     if @question.last?
       finish
     else
+      flash[:notice] = "#{choice.reaction}"
       redirect_to question_path(@question.next)
     end
   end
@@ -42,6 +43,7 @@ class QuestionsController < ApplicationController
 
     result = Result.create_from_choice_ids!(answers.values)
     session.delete(:answers)
+    flash[:notice] = "#{@question.choices.find_by(id: params[:choice_id]).reaction}"
     redirect_to result_path(result)
   end
 end
