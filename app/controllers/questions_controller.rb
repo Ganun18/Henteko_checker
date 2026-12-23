@@ -11,6 +11,7 @@ class QuestionsController < ApplicationController
   def answer
     # この質問の選択肢の中からだけ探す（他の質問の id を送られても無視できる）
     choice = @question.choices.find_by(id: params[:choice_id])
+    # ブラウザからのリクエストの本文(URLでない)にchoice_idが入っている
     return redirect_to question_path(@question) unless choice
 
     answers[@question.id.to_s] = choice.id
