@@ -13,6 +13,7 @@ class Result < ApplicationRecord
   # 選ばれたchoiceのidの配列から、合計点とランクを決めて保存する
   def self.create_from_choice_ids!(choice_ids)
     total = Choice.where(id: choice_ids).sum(:score)
-    create!(total_score: total, rank: Rank.for_score(total))
+    create!(total_score: total, rank: Rank.for_score(total)) 
+    # 自動でRankテーブルのidをResultテーブルのrank_idに変換し保存する
   end
 end
