@@ -12,17 +12,14 @@
 若手の会社員・学生
 
 ##　主な機能
-・トップページ
-・設問の画面
-・結果の画面
-・ヘンテコ度毎の参照キャラ画像と説明文
-・利用規約
-・プライバシーポリシー
+- トップページ
+- 設問の画面
+- 結果の画面
 
 ##　使用技術
-・フレームワーク：Ruby on Rails(8.1.4)
-・DB：PostgreSQL
-・CSS：Tailwind
+- フレームワーク：Ruby on Rails(8.1.4)
+- DB：PostgreSQL
+- CSS：Tailwind
 
 ##　画面イメージ
 トップ画面![トップ画面](app/assets/images/henteko_top.png)
